@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+
+{{ if eq .chezmoi.os "linux" -}}
+{{   if or (eq .chezmoi.osRelease.id "debian") (eq .chezmoi.osRelease.id "ubuntu") -}}
+
+sudo apt-get update
+
+# needed for installing node
+sudo apt-get install -y libatomic1
+
+{{   else if eq .chezmoi.osRelease.id "fedora" -}}
+
+sudo dnf install -y libatomic
+
+{{   end -}}
+{{ end -}}
