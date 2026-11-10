@@ -1,6 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+
+{{ if eq .chezmoi.os "linux" -}}
 {{   if or (eq .chezmoi.osRelease.id "debian") (eq .chezmoi.osRelease.id "ubuntu") -}}
 sudo apt-get update
 sudo apt-get install -y libatomic1 build-essential pkg-config libssl-dev
 {{   else if eq .chezmoi.osRelease.id "fedora" -}}
-sudo dnf install -y libatomic gcc gcc-c++ make pkgconf-pkg-config openssl-devel
+sudo dnf install -y libatomic
 {{   end -}}
+{{ end -}}
