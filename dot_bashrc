@@ -4,6 +4,9 @@ alias la='ls -A'
 alias l='ls -CF'
 
 # activate mise if installed
+# Ubuntu's ~/.profile sources this file BEFORE it adds ~/.local/bin to PATH,
+# so on a login (ssh) shell `command -v mise` fails. Add it here first.
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) PATH="$HOME/.local/bin:$PATH" ;; esac
 if command -v mise >/dev/null; then
   eval "$(mise activate bash)"
 fi
