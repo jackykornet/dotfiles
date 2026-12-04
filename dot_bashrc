@@ -41,6 +41,21 @@ if command -v starship >/dev/null; then
   eval "$(starship init bash)"
 fi
 
+# Azure CLI
+if command -v az >/dev/null 2>&1 && [ -f /etc/bash_completion.d/azure-cli ]; then
+  . /etc/bash_completion.d/azure-cli
+fi
+
+# CLI for Microsoft 365
+if command -v m365 >/dev/null 2>&1; then
+  . <(m365 --completion)
+fi
+
+# chezmoi
+if command -v chezmoi >/dev/null 2>&1; then
+  eval "$(chezmoi completion bash)"
+fi
+
 ## If not running interactively, don't do anything
 case $- in
     *i*) ;;
